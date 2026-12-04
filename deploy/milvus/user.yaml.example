@@ -1,0 +1,12 @@
+﻿# 复制本文件为 user.yaml 并填入真实 API Key（user.yaml 已被 gitignore 忽略，不会上传）
+credential:
+  dashscope_apikey:
+    apikey: <your-dashscope-api-key>
+
+function:
+  rerank:
+    model:
+      providers:
+        ali:
+          credential: dashscope_apikey
+          # url: https://dashscope.aliyuncs.com/api/v1/services/rerank/text-rerank/text-rerank

@@ -1,0 +1,51 @@
+﻿# ================= 环境变量 / 密钥 =================
+# 后端环境变量（含数据库密码、API Key 等，切勿提交）
+.env
+.env.*
+!.env.example
+
+# 含真实 API Key 的本机 Milvus 配置
+deploy/milvus/user.yaml
+
+# ================= Python =================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+build/
+*.egg
+
+# 虚拟环境
+.venv/
+venv/
+env/
+ENV/
+
+# ================= IDE / 编辑器 / 系统 =================
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ================= 前端 / Node =================
+frontend/node_modules/
+frontend/dist/
+frontend/tsconfig.tsbuildinfo
+
+# ================= 数据文件 =================
+# 保险条款、费率表等文档及本地数据（体积大且含商业资料，不上传）
+backend/data/
+
+# ================= 个人文档 =================
+# 个人简历、学习文档等本地产物，不纳入版本管理
+backend/app/resume_out/
+
+# ================= 其他 =================
+# 仅包含虚拟环境的独立目录
+PythonProject/
+*.log
+logs/
