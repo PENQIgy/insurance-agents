@@ -7,7 +7,7 @@ from app.modules.chat_threads.router import router as chat_thread_router
 from app.modules.chat.router import router as chat_router
 from fastapi import FastAPI,Request
 from fastapi.responses import JSONResponse
-
+from app.agents.orchestrator import init_insurance_orchestrator
 from app.core.config import settings
 from app.core.logging import configure_logging, get_logger
 import uvicorn
@@ -30,7 +30,7 @@ async def lifespan(app: FastAPI):
         # 1. 导入数据库管理函数，完成初始化
         await check_database()
         check_pointer=await init_checkpointer()
-        app.state.agent=await init_insurance_agent(check_pointer)
+        app.state.agent=await init_insurance_orchestrator(check_pointer)
 
         # 这里的 yield 将控制权交给 FastAPI 应用，应用在此期间处理所有请求
         yield
