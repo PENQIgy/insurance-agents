@@ -1,6 +1,6 @@
 from contextlib import asynccontextmanager
 
-from app.agents.insurance_advisor import init_insurance_agent
+from app.agents.insurance_advisor import init_insurance_advisor
 from app.modules.product.router import router as product_router
 from app.modules.chat_threads.excpitions import ChatThreadException
 from app.modules.chat_threads.router import router as chat_thread_router

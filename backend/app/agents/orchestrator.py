@@ -5,6 +5,8 @@ from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command
 from .intent_router import intent_router
+from .insurance_advisor import init_insurance_advisor
+from .chitchat import init_chitchat_agent
 from app.agents.schemas import (
     InsuranceAgentState,
     RouteResult,
@@ -64,18 +66,18 @@ async def route_node(
 
 
 # 2.闲聊节点
-async def chitchat_node(state: InsuranceAgentState) -> dict:
-    return {"messages": [AIMessage("你好，今天想聊点什么？")]}
+# async def chitchat_node(state: InsuranceAgentState) -> dict:
+#     return {"messages": [AIMessage("你好，今天想聊点什么？")]}
 
-
-# 3.保险推荐节点
-async def recommendation_node(state: InsuranceAgentState) -> dict:
-    return {"messages": [AIMessage("保险推荐工作流暂未接入。")]}
+#
+# # 3.保险推荐节点
+# async def recommendation_node(state: InsuranceAgentState) -> dict:
+#     return {"messages": [AIMessage("保险推荐工作流暂未接入。")]}
 
 
 # 4.理赔节点
 async def claim_node(state: InsuranceAgentState) -> dict:
-    return {"messages": [AIMessage("理赔工作流暂未接入。")]}
+    return {"messages": [AIMessage("您想查询哪个保险产品的理赔？")]}
 
 
 # 5.人工节点
@@ -94,10 +96,10 @@ async def init_insurance_orchestrator(
 ):
     """初始化保险顾问主Graph"""
 
-    builder = StateGraph(InsuranceAgentState, )
+    builder = StateGraph(InsuranceAgentState)
     builder.add_node("route", route_node)
-    builder.add_node("chitchat", chitchat_node)
-    builder.add_node("recommendation_plan", recommendation_node)
+    builder.add_node("chitchat", init_chitchat_agent())
+    builder.add_node("recommendation_plan",await init_insurance_advisor())
     builder.add_node("claim", claim_node)
     builder.add_node("human_handoff", human_handoff_node)
     builder.add_node("fallback", fallback_node)

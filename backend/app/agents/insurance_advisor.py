@@ -1,5 +1,7 @@
 from langchain.agents import create_agent
 from langchain.chat_models import init_chat_model
+from langgraph.graph.state import CompiledStateGraph
+
 from app.core.config import settings
 from app.core.logging import get_logger
 from .tools import query_candidate_products,query_product_clause
@@ -16,7 +18,7 @@ SYSTEM_PROMPT = """
 - 回答要简短、精确，不要长篇大论。
 """
 # agent在整个系统中，只初始化一次。
-async def  init_insurance_agent(checkpointer):
+async def  init_insurance_advisor()->CompiledStateGraph:
     # 1. 初始化模型
     model = init_chat_model(
         model=settings.llm.chat_model,
@@ -28,7 +30,7 @@ async def  init_insurance_agent(checkpointer):
     agent = create_agent(
         model=model,
         tools=[query_candidate_products, query_product_clause],
-        checkpointer=checkpointer,
+        checkpointer=True,
         system_prompt=SYSTEM_PROMPT
     )
     logger.info("保险顾问初始化完毕")

@@ -1,5 +1,5 @@
 from fastapi.sse import ServerSentEvent
-from langchain_core.messages import HumanMessage, RemoveMessage, ToolMessage
+from langchain_core.messages import HumanMessage, RemoveMessage, ToolMessage, AIMessage
 from langgraph.graph.state import CompiledStateGraph
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -28,9 +28,15 @@ class ChatService:
         await self._repair_dangling_tool_calls(config)
         try:
             async with await self.agent.astream_events(_input, config, version="v3") as stream:
-                async for messages in stream.messages:
-                    async for chunk in messages.text:
-                        yield ServerSentEvent(data=chunk, event="message")
+                async for event in stream:
+                    method = event['method']
+                    # 判断事件类型，可以是messages、interrupts等等
+                    if method == 'messages':
+                        data = event['params']['data'][0]
+                        if isinstance(data, AIMessage):
+                            yield ServerSentEvent(data=data.text, event="message")
+                        elif data.get('delta') and data['delta'].get('text'):
+                            yield ServerSentEvent(data=data['delta'].get('text'), event="message")
         except Exception as exc:
             logger.exception(
                 "chat stream failed",
